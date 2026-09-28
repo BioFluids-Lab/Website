@@ -65,6 +65,16 @@ Explicit user preferences, learned by correction — do not reintroduce:
 - No small rust/orange squares as section marks
 - No mono keyword eyebrows above card or project titles
 - No keyword chips on the People list
+- **Contact details are plain, selectable text — never `mailto:` or `tel:`.**
+  A click should not hand an address to whatever mail client the browser owns;
+  a reader sees it and copies it. Every `data/authors/*.yaml` repeats this above
+  its `email` and `phone` fields, and it holds anywhere else contact details
+  appear
+- Brand icons carry their own brand colours — ORCID green, Scholar blue, Scopus
+  orange, LinkedIn blue, site petrol for the generic glyphs
+
+The through-line: no decorative chrome, and nothing that hides information
+behind an interaction.
 
 ## Landmines
 
@@ -244,5 +254,10 @@ split on its own comma into two tags.
 ## Conventions
 
 - Commits carry no Claude attribution (`attribution` in `~/.claude/settings.json`).
-- Work happens on `design/flow-plate`. Pushing `main` triggers `deploy.yml` and
-  republishes the live site.
+- Work happens on `design/flow-plate`. **Do not merge or push `main` without
+  asking** — that triggers `deploy.yml` and republishes the live site. The
+  decision is content-gated, not code-gated: nothing is blocked technically,
+  the content simply is not ready to be public.
+- **Installing from an untrusted source needs explicit approval** — an
+  `npx skills add` of an unvetted third-party repo was declined once already.
+  Ask before running anything that fetches and executes someone else's code.
