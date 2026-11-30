@@ -12,6 +12,31 @@ pnpm dev          # dev server, usually http://localhost:1313
 hugo --minify     # production build; expect 0 warnings, 0 errors
 ```
 
+## Toolchain
+
+Every version is already pinned somewhere in the repo. Read it there rather
+than from a list that goes stale:
+
+| Tool | Pinned in | Value |
+|---|---|---|
+| Hugo | `hugoblox.yaml` → `build.hugo_version` | `0.161.1`, and it must be the **extended** build — `build.yml` passes `extended: true` |
+| pnpm | `package.json` → `packageManager` | `10.14.0` |
+| Node | `.github/workflows/build.yml` → `NODE_VERSION` | `22` |
+| Python | `.github/workflows/import-publications.yml` | `3.13`, with `academic>=0.10.0` and `pyyaml` |
+
+Two things no file records:
+
+- **Go is needed locally.** The theme is a Hugo Module, so `hugo` shells out
+  to `go` to fetch it; `go.mod`'s `go 1.19` is the module's floor, not what to
+  install. Only `upgrade.yml` names a version (`1.23`).
+- **`hugo --minify` does not build the search index.** `pnpm build` runs
+  `hugo --minify` *and* `pagefind --site public`. Use that before judging
+  anything about search; plain `hugo --minify` is fine for everything else.
+
+A local set known to work, ahead of every pin and with no trouble: Hugo
+**0.164.0 extended**, Go 1.26.5, pnpm 10.14.0, Python 3.14.6. Note that this
+means local and CI do not build on the same Hugo.
+
 ## The one rule that matters
 
 **Add; never override.** ~80% of the design is reachable through data and
