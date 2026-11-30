@@ -58,6 +58,11 @@ Tokens and components live in `assets/css/custom.css`, all prefixed `--bf-` /
 `.bf-`. Colour comes from a velocity colourmap: ink → petrol → teal → sand →
 rust. Sections alternate paper and tint bands instead of using rules.
 
+Vertical rhythm between blocks comes from one place — the `clamp()` on
+`.bf-sec > .bf-wrap`. The theme's own `.hbb-section` padding is cleared for
+every `bf-*` block, so that clamp is the whole gap and the only lever. Raise
+or lower it rather than reaching for the theme's spacing setting.
+
 Explicit user preferences, learned by correction — do not reintroduce:
 
 - No ordinal numbering anywhere (no § marks, no "Fig. N")
@@ -84,7 +89,10 @@ Each of these cost real debugging time.
   collections must filter by tag or front-matter field, never by section.
 - **`parse_block_v3` labels every wrapper section `blox-_`**, not
   `blox-<blockname>`. A selector like `section[class*="blox-bf-"]` matches
-  nothing. **This is currently an open bug** — see below.
+  nothing — and matches it silently, so such a rule sits in the stylesheet
+  looking like it works. One did, for months. Key on `.bf-block`, which our
+  own blocks emit, rather than on anything the theme names. The wrapper's
+  `id` *is* block-named (`section-bf-phead`) if an id hook is ever needed.
 - **Go's `html/template` will not build a tag name from a variable.** It
   escapes the whole construct to visible text. Use two literal branches.
 - **`functions/get_author_name` takes a page, not a slug**, and returns only
@@ -228,10 +236,6 @@ split on its own comma into two tags.
 
 ## Open decisions
 
-- **`.hbb-section` padding.** Because of the `blox-_` landmine, every `bf-*`
-  block gets 64px of theme padding *on top of* its own spacing, site-wide. The
-  fix is `section.hbb-section:has(.bf-block)`, but it tightens spacing on every
-  page — deliberately not applied without a look first.
 - **`team-showcase` on `/people/`** is stock: rounded corners, shadows, white
   cards. It is the one page that does not match the design. A `bf-people` block
   would fix it.

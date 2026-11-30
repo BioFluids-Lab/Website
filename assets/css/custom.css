@@ -52,10 +52,21 @@
 
 /* The bf-* blocks manage their own vertical rhythm and paint full-bleed tint
    bands, so the theme's uniform .hbb-section padding is cleared for them.
-   The wrapper section gets a blox-<blockname> class from parse_block_v3. */
-section[class*="blox-bf-"] {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+
+   This used to key on `blox-bf-*`, which never matched a single element:
+   parse_block_v3 emits the same `blox-_` class for every block instead of
+   naming it after the block. So every bf-* block carried the theme's 4rem on
+   top of its own clamp, putting 320px between two blocks where the design
+   asks for 192px — and no amount of editing .bf-wrap could reach the other
+   128px. The gain here is that one clamp now governs the whole gap.
+
+   The wrapper's `id` does carry the block name, so it would work as a hook
+   too, but `.bf-block` depends only on markup we emit ourselves, which is
+   the lesson of the bug above.
+
+   Clearing the variable rather than the padding means no !important. */
+section.hbb-section:has(.bf-block) {
+  --hb-spacing-section: 0;
 }
 
 .bf-wrap {
